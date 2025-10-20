@@ -1,0 +1,403 @@
+<!--
+================================
+RENT RECEIPT APPLICATION : Graded Lab 2
+================================
+Name: Raheem Burgess
+Student ID: 2205869
+================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Rent Receipt</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+      rel="stylesheet"
+    />
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.optimized.css" />
+  </head>
+  <body>
+    <main
+      class="container"
+      style="
+        display: grid;
+        grid-template-columns: 520px 1fr;
+        gap: 2rem;
+        align-items: stretch;
+      "
+    >
+      <!-- Form Section -->
+      <section
+        class="form-panel"
+        style="
+          height: 100%;
+          background: white;
+          padding: 20px;
+          font-family: monospace;
+        "
+      >
+        <h1 style="font-size: 16px; margin-bottom: 20px; font-weight: bold">
+          GENERATE RENT RECEIPT
+        </h1>
+        <form
+          id="receiptForm"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px"
+        >
+          <!-- Left Column -->
+          <div>
+            <label style="display: block; margin-bottom: 5px"
+              >Tenant name</label
+            >
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">Email</label>
+            <input
+              type="email"
+              placeholder="tenant@email.com"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px"
+              >Property / Address</label
+            >
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px"
+              >Amount (USD)</label
+            >
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px"
+              >Rent Period From</label
+            >
+            <input
+              type="text"
+              placeholder="mm/dd/yyyy"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px"
+              >Payment method</label
+            >
+            <select
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            >
+              <option>Online</option>
+            </select>
+          </div>
+
+          <!-- Right Column -->
+          <div>
+            <label style="display: block; margin-bottom: 5px"
+              >Landlord name</label
+            >
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">Phone</label>
+            <input
+              type="text"
+              placeholder="+1 (___) ___-____"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">Unit</label>
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px"
+              >Payment date</label
+            >
+            <input
+              type="text"
+              placeholder="mm/dd/yyyy"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">To</label>
+            <input
+              type="text"
+              placeholder="mm/dd/yyyy"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">Receipt ID</label>
+            <input
+              type="text"
+              value="RCPT-001"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+                background: #f5f5f5;
+              "
+              readonly
+            />
+          </div>
+
+          <!-- Full Width Fields -->
+          <div style="grid-column: span 2">
+            <label style="display: block; margin-bottom: 5px">Notes</label>
+            <input
+              type="text"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+
+            <label style="display: block; margin-bottom: 5px">Signature</label>
+            <input
+              type="text"
+              placeholder="Digital/Typed Signature"
+              style="
+                width: 100%;
+                padding: 5px;
+                margin-bottom: 15px;
+                border: 1px solid black;
+              "
+            />
+          </div>
+
+          <!-- Buttons -->
+          <div style="grid-column: span 2; display: flex; gap: 10px">
+            <button
+              type="button"
+              style="
+                flex: 1;
+                padding: 8px;
+                background: black;
+                color: white;
+                border: none;
+                font-family: monospace;
+              "
+            >
+              📄 GENERATE RECEIPT
+            </button>
+            <button
+              type="button"
+              style="
+                padding: 8px;
+                background: white;
+                border: 1px solid black;
+                font-family: monospace;
+              "
+            >
+              🖨️ PRINT
+            </button>
+            <button
+              type="button"
+              style="
+                padding: 8px;
+                background: white;
+                border: 1px solid black;
+                font-family: monospace;
+              "
+            >
+              💾 SAVE
+            </button>
+          </div>
+
+          <!-- Saved Receipts -->
+          <div style="grid-column: span 2; margin-top: 20px">
+            <h3 style="font-size: 14px; margin-bottom: 10px">Saved Receipts</h3>
+            <div
+              style="border: 1px solid black; padding: 10px; min-height: 50px"
+            ></div>
+          </div>
+        </form>
+      </section>
+
+      <!-- Preview Section -->
+      <aside
+        class="preview-panel"
+        aria-live="polite"
+        style="
+          background: var(--color-beige);
+          height: 100%;
+          padding: 2rem;
+          align-self: stretch;
+        "
+      >
+        <!-- Static receipt preview -->
+        <pre
+          style="
+            border: 2px dashed #000;
+            border-radius: 10px;
+            padding: 50px 500px 50px 50px;
+            font-family: monospace;
+            background: #e9eff4;
+            width: fit-content;
+            margin-bottom: 2rem;
+          "
+        >
+Receipt
+Tenant:
+Landlord:
+Address:
+Amount:
+Payment Method:
+Date:
+Receipt No:
+    </pre
+        >
+
+        <!-- Original dynamic receipt preview (commented out for Lab 3) -->
+        <!--
+        <div id="receiptCard" class="receipt-card hidden">
+          <header class="receipt-header">
+            <h2>RENT RECEIPT</h2>
+            <p class="receipt-number">
+              Receipt #<span id="receiptNumber">001</span>
+            </p>
+          </header>
+
+          <div class="receipt-body">
+            <div class="receipt-row">
+              <span class="label">Date:</span>
+              <span class="value" id="displayDate">-</span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="label">Tenant Name:</span>
+              <span class="value" id="displayTenant">-</span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="label">Property Address:</span>
+              <span class="value" id="displayAddress">-</span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="label">Unit Number:</span>
+              <span class="value" id="displayUnit">-</span>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-row amount-row">
+              <span class="label">Amount Paid:</span>
+              <span class="value amount" id="displayAmount">$0.00</span>
+            </div>
+
+            <div class="receipt-row">
+              <span class="label">Payment Method:</span>
+              <span class="value" id="displayMethod">-</span>
+            </div>
+
+            <div class="receipt-divider"></div>
+
+            <div class="receipt-row">
+              <span class="label">Received By:</span>
+              <span class="value" id="displayLandlord">-</span>
+            </div>
+
+            <div
+              class="receipt-row notes-section"
+              id="notesSection"
+              style="display: none"
+            >
+              <span class="label">Notes:</span>
+              <span class="value" id="displayNotes">-</span>
+            </div>
+          </div>
+
+          <footer class="receipt-footer">
+            <p>
+              This receipt confirms payment of rent for the period specified.
+            </p>
+            <div class="signature-line">
+              <p>_________________________</p>
+              <p>Authorized Signature</p>
+            </div>
+          </footer>
+        </div>
+        -->
+      </aside>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

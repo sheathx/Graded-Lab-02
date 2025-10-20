@@ -1,0 +1,96 @@
+RENT RECEIPT FORM CONTROLS REFERENCE
+=====================================
+
+LEFT COLUMN
+-----------
+[Tenant name]
+Type: text
+Style: Full width input, black border
+
+[Email]
+Type: email
+Placeholder: tenant@email.com
+
+[Property / Address]
+Type: text
+Style: Full width input
+
+[Amount (USD)]
+Type: text
+Style: Full width input
+
+[Rent Period From]
+Type: text
+Placeholder: mm/dd/yyyy
+
+[Payment method]
+Type: select
+Options: Online (only)
+
+RIGHT COLUMN
+------------
+[Landlord name]
+Type: text
+Style: Full width input
+
+[Phone]
+Type: text
+Placeholder: +1 (___) ___-____
+
+[Unit]
+Type: text
+Style: Full width input
+
+[Payment date]
+Type: text
+Placeholder: mm/dd/yyyy
+
+[To]
+Type: text
+Placeholder: mm/dd/yyyy
+
+[Receipt ID]
+Type: text
+Value: RCPT-001
+Style: Gray background
+State: Read-only
+
+FULL WIDTH FIELDS
+----------------
+[Notes]
+Type: text
+Style: Full width input
+
+[Signature]
+Type: text
+Placeholder: Digital/Typed Signature
+
+BUTTONS
+-------
+[GENERATE RECEIPT] 📄
+Style: Black background, white text
+Action: Shows alert
+
+[PRINT] 🖨️
+Style: White with black border
+Action: Shows alert
+
+[SAVE] 💾
+Style: White with black border
+Action: Shows alert
+
+COMMON STYLES
+------------
+- All inputs: 1px solid black border
+- All inputs: 5px padding
+- All inputs: 15px bottom margin
+- Font family: monospace
+- Labels: Block display
+- Labels: 5px bottom margin
+
+PREVIEW PANEL
+------------
+Style: Dashed border box
+Content: Static text display
+Background: Light blue-gray (#e9eff4)
+Layout: Fixed width with right padding

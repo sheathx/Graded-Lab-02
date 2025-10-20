@@ -1,0 +1,736 @@
+/*
+================================
+RENT RECEIPT APPLICATION : Graded Lab 2
+================================
+Name: Raheem Burgess
+Student ID: 2205869
+================================
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color Palette - Black & White Minimalist */
+  --color-primary: #000000;
+  --color-secondary: #333333;
+  --color-light: #f5f5f5;
+  --color-white: #ffffff;
+  --color-border: #cccccc;
+  --color-shadow: rgba(0, 0, 0, 0.1);
+
+  /* Typography */
+  --font-typewriter: "Special Elite", "Courier Prime", "Courier New", monospace;
+  --font-body: "Courier Prime", "Courier New", monospace;
+
+  /* Additional accents */
+  --color-beige: #f6e7c9; /* preview background */
+  --color-accent: #dbeefc; /* pale blue metadata box */
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-medium: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+/* ================================
+   GLOBAL STYLES
+   ================================ */
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+  min-height: 100vh;
+  padding: var(--spacing-lg);
+  color: var(--color-primary);
+  line-height: 1.6;
+}
+
+/* ================================
+   CONTAINER & LAYOUT
+   ================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  /* left: fixed form width, right: preview */
+  grid-template-columns: 520px 1fr;
+  gap: var(--spacing-lg);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================================
+   FORM PANEL
+   ================================ */
+.form-panel {
+  background: var(--color-white);
+  padding: calc(var(--spacing-lg) + 8px);
+  border: 1px solid var(--color-primary);
+  border-radius: 6px;
+  /* softer, offset shadow to mimic the cut-paper style */
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.9);
+  animation: slideInLeft 0.6s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.form-panel h1 {
+  font-family: var(--font-typewriter);
+  font-size: 2rem;
+  margin-bottom: var(--spacing-lg);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  border-bottom: 3px solid var(--color-primary);
+  padding-bottom: var(--spacing-sm);
+}
+
+.form-panel h1 .material-icons {
+  font-size: 2.5rem;
+}
+
+/* ================================
+   FORM STYLES
+   ================================ */
+.form-group {
+  margin-bottom: var(--spacing-md);
+  animation: fadeInUp 0.4s ease-out backwards;
+}
+
+.form-group:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.form-group:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.form-group:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.form-group:nth-child(4) {
+  animation-delay: 0.25s;
+}
+.form-group:nth-child(5) {
+  animation-delay: 0.3s;
+}
+.form-group:nth-child(6) {
+  animation-delay: 0.35s;
+}
+.form-group:nth-child(7) {
+  animation-delay: 0.4s;
+}
+.form-group:nth-child(8) {
+  animation-delay: 0.45s;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.form-group label .material-icons {
+  font-size: 1.2rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: var(--spacing-sm);
+  border: 2px solid var(--color-border);
+  background: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: all var(--transition-medium);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 4px 4px 0 var(--color-shadow);
+  transform: translateY(-2px);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: var(--color-secondary);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Placeholder styling */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #999;
+  font-style: italic;
+}
+
+/* ================================
+   FORM ACTIONS (BUTTONS)
+   ================================ */
+.form-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+  animation: fadeInUp 0.4s ease-out 0.5s backwards;
+}
+
+/* Saved receipts area below the form actions */
+.saved-receipts {
+  margin-top: var(--spacing-md);
+  border-top: 1px dashed var(--color-border);
+  padding-top: var(--spacing-sm);
+}
+
+.saved-receipts h3 {
+  font-family: var(--font-typewriter);
+  font-size: 0.95rem;
+  margin-bottom: var(--spacing-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.saved-list {
+  min-height: 60px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  padding: var(--spacing-sm);
+  border-radius: 4px;
+}
+
+.saved-list .empty {
+  color: #777;
+  font-style: italic;
+}
+
+/* Saved receipt items */
+.saved-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.4rem 0.25rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.saved-meta strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.saved-meta small {
+  color: #777;
+  font-size: 0.8rem;
+}
+
+.saved-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.btn.small {
+  padding: 0.25rem 0.35rem;
+  font-size: 0.8rem;
+  border-width: 1px;
+}
+
+.btn.small .material-icons {
+  font-size: 1rem;
+}
+
+.btn {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-primary);
+  background: var(--color-white);
+  font-family: var(--font-typewriter);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: var(--color-primary);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width var(--transition-slow), height var(--transition-slow);
+}
+
+.btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn .material-icons {
+  position: relative;
+  z-index: 1;
+  transition: color var(--transition-medium);
+}
+
+.btn span:last-child {
+  position: relative;
+  z-index: 1;
+  transition: color var(--transition-medium);
+}
+
+.btn:hover {
+  color: var(--color-white);
+  box-shadow: 6px 6px 0 var(--color-primary);
+  transform: translate(-2px, -2px);
+}
+
+.btn:hover .material-icons,
+.btn:hover span:last-child {
+  color: var(--color-white);
+}
+
+.btn:active {
+  box-shadow: 2px 2px 0 var(--color-primary);
+  transform: translate(2px, 2px);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn-primary::before {
+  background: var(--color-white);
+}
+
+.btn-primary:hover {
+  color: var(--color-primary);
+}
+
+.btn-primary:hover .material-icons,
+.btn-primary:hover span:last-child {
+  color: var(--color-primary);
+}
+
+/* ================================
+   PREVIEW PANEL
+   ================================ */
+.preview-panel {
+  position: sticky;
+  top: var(--spacing-lg);
+  height: fit-content;
+  animation: slideInRight 0.6s ease-out;
+  /* Beige preview background that fills the right column */
+  background: var(--color-beige);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.receipt-card {
+  background: var(--color-white);
+  border: 1px solid rgba(0, 0, 0, 0.8);
+  padding: calc(var(--spacing-sm) + 12px);
+  transition: all var(--transition-medium);
+  /* place the receipt to the right inside the beige panel to match the mock */
+  width: 340px;
+  margin-left: auto;
+  border-radius: 4px;
+  position: relative;
+}
+
+.receipt-card.hidden {
+  display: none;
+}
+
+.receipt-card:hover {
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.08);
+  transform: translate(-2px, -2px);
+}
+
+/* small pale-blue metadata box top-right (visual only) */
+.receipt-card::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  width: 120px;
+  height: 64px;
+  background: var(--color-accent);
+  border: 1px dashed rgba(0, 0, 0, 0.35);
+  border-radius: 4px;
+}
+
+/* ================================
+   RECEIPT HEADER
+   ================================ */
+.receipt-header {
+  text-align: left;
+  border-bottom: 2px dashed rgba(0, 0, 0, 0.25);
+  padding-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+}
+
+.receipt-header h2 {
+  font-family: var(--font-typewriter);
+  font-size: 1.8rem;
+  letter-spacing: 3px;
+  margin-bottom: var(--spacing-xs);
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+.receipt-number {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  letter-spacing: 1px;
+}
+
+/* ================================
+   RECEIPT BODY
+   ================================ */
+.receipt-body {
+  margin-bottom: var(--spacing-lg);
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--spacing-sm) 0;
+  border-bottom: 1px dashed var(--color-border);
+  animation: fadeInLeft 0.4s ease-out backwards;
+}
+
+.receipt-row:nth-child(1) {
+  animation-delay: 0.4s;
+}
+.receipt-row:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.receipt-row:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.receipt-row:nth-child(4) {
+  animation-delay: 0.7s;
+}
+.receipt-row:nth-child(5) {
+  animation-delay: 0.8s;
+}
+.receipt-row:nth-child(6) {
+  animation-delay: 0.9s;
+}
+.receipt-row:nth-child(7) {
+  animation-delay: 1s;
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.receipt-row .label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+}
+
+.receipt-row .value {
+  font-weight: 400;
+  text-align: right;
+  max-width: 60%;
+}
+
+.receipt-row.amount-row {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: var(--spacing-md);
+  margin: var(--spacing-md) 0;
+  border: none;
+}
+
+.receipt-row.amount-row .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-typewriter);
+}
+
+.receipt-divider {
+  height: 2px;
+  background: var(--color-primary);
+  margin: var(--spacing-md) 0;
+}
+
+.notes-section {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+  background: var(--color-light);
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border);
+}
+
+.notes-section .value {
+  max-width: 100%;
+  text-align: left;
+  font-style: italic;
+}
+
+/* ================================
+   RECEIPT FOOTER
+   ================================ */
+.receipt-footer {
+  text-align: center;
+  border-top: 3px double var(--color-primary);
+  padding-top: var(--spacing-md);
+}
+
+.receipt-footer p {
+  font-size: 0.85rem;
+  color: var(--color-secondary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.signature-line {
+  margin-top: var(--spacing-lg);
+}
+
+.signature-line p:first-child {
+  font-size: 1.2rem;
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-primary);
+}
+
+.signature-line p:last-child {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ================================
+   RESPONSIVE DESIGN
+   ================================ */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: var(--spacing-sm);
+  }
+
+  .form-panel,
+  .receipt-card {
+    padding: var(--spacing-md);
+  }
+
+  .form-panel h1 {
+    font-size: 1.5rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .receipt-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .receipt-row {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .receipt-row .value {
+    max-width: 100%;
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-panel h1 {
+    font-size: 1.2rem;
+  }
+
+  .receipt-header h2 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+  }
+
+  .btn {
+    font-size: 0.9rem;
+    padding: var(--spacing-sm);
+  }
+}
+
+/* ================================
+   PRINT STYLES
+   ================================ */
+@media print {
+  body {
+    background: white;
+    padding: 0;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .form-panel {
+    display: none;
+  }
+
+  .preview-panel {
+    width: 100%;
+  }
+
+  .receipt-card {
+    box-shadow: none;
+    border: 2px solid var(--color-primary);
+  }
+
+  .receipt-card.hidden {
+    display: block;
+  }
+}
+
+/* ================================
+   ACCESSIBILITY
+   ================================ */
+.btn:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Screen reader only content */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ================================
+   ANIMATIONS & EFFECTS
+   ================================ */
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.receipt-card:hover .receipt-header h2 {
+  animation: pulse 2s infinite;
+}
+
+/* Loading animation for future use */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

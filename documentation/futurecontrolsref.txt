@@ -1,0 +1,281 @@
+================================================================================
+                    RENT RECEIPT APP - FORM CONTROLS QUICK REFERENCE
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           FORM INPUT FIELDS                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
++----------------+-------------+----------+----------+------------+-------------+
+| Field Name     | Data Type   | Required | Max Len  | Default    | Validation  |
++----------------+-------------+----------+----------+------------+-------------+
+| Tenant Name    | Text        | Yes      | 100      | Empty      | Letters &   |
+|                |             |          |          |            | spaces only |
++----------------+-------------+----------+----------+------------+-------------+
+| Property       | Text        | Yes      | 200      | Empty      | None        |
+| Address        |             |          |          |            |             |
++----------------+-------------+----------+----------+------------+-------------+
+| Unit Number    | Text        | No       | 20       | Empty      | None        |
++----------------+-------------+----------+----------+------------+-------------+
+| Rent Amount    | Number      | Yes      | -        | Empty      | 0 to        |
+|                | (Decimal)   |          |          |            | 999999.99   |
++----------------+-------------+----------+----------+------------+-------------+
+| Payment Date   | Date        | Yes      | -        | Today's    | Valid date  |
+|                |             |          |          | date       |             |
++----------------+-------------+----------+----------+------------+-------------+
+| Payment Method | Select      | Yes      | -        | Empty      | Must select |
+|                | (Dropdown)  |          |          |            | from list   |
++----------------+-------------+----------+----------+------------+-------------+
+| Landlord Name  | Text        | Yes      | 100      | Empty      | None        |
++----------------+-------------+----------+----------+------------+-------------+
+| Notes          | Textarea    | No       | 500      | Empty      | None        |
++----------------+-------------+----------+----------+------------+-------------+
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         PAYMENT METHOD OPTIONS                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. Cash
+2. Check
+3. Bank Transfer
+4. Credit Card
+5. Debit Card
+6. Mobile Payment
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              BUTTON CONTROLS                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
++------------------+------------------+-------------------------------------+
+| Button Name      | Alert Message    | Primary Function                |
++------------------+------------------+-------------------------------------+
+| Generate Receipt | "Generate        | Validates form, populates       |
+|                  | Receipt"         | receipt preview, generates      |
+|                  |                  | receipt number                  |
++------------------+------------------+-------------------------------------+
+| Print            | "Print"          | Opens browser print dialog,     |
+|                  |                  | prints receipt only             |
++------------------+------------------+-------------------------------------+
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         FIELD ID REFERENCE                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Form Inputs:
+  - tenantName         → Tenant Name input field
+  - propertyAddress    → Property Address input field
+  - unitNumber         → Unit Number input field
+  - rentAmount         → Rent Amount number field
+  - paymentDate        → Payment Date date picker
+  - paymentMethod      → Payment Method dropdown
+  - landlordName       → Landlord/Property Manager input
+  - notes              → Additional Notes textarea
+
+Buttons:
+  - generateBtn        → Generate Receipt button
+  - printBtn           → Print button
+
+Receipt Display:
+  - receiptCard        → Main receipt container
+  - receiptNumber      → Receipt number display
+  - displayDate        → Formatted payment date
+  - displayTenant      → Tenant name display
+  - displayAddress     → Property address display
+  - displayUnit        → Unit number display
+  - displayAmount      → Formatted amount display
+  - displayMethod      → Payment method display
+  - displayLandlord    → Landlord name display
+  - displayNotes       → Notes display
+  - notesSection       → Notes container (hidden if empty)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         HTML INPUT ATTRIBUTES                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Tenant Name:
+  type="text"
+  required
+  maxlength="100"
+  pattern="[A-Za-z\s]+"
+  placeholder="Enter tenant full name"
+
+Property Address:
+  type="text"
+  required
+  maxlength="200"
+  placeholder="Enter property address"
+
+Unit Number:
+  type="text"
+  maxlength="20"
+  placeholder="e.g., Apt 4B, Unit 101"
+
+Rent Amount:
+  type="number"
+  required
+  min="0"
+  step="0.01"
+  max="999999.99"
+  placeholder="0.00"
+
+Payment Date:
+  type="date"
+  required
+  value=[Today's date set via JavaScript]
+
+Payment Method:
+  <select> element
+  required
+  Options: Cash, Check, Bank Transfer, Credit Card, Debit Card, Mobile Payment
+
+Landlord Name:
+  type="text"
+  required
+  maxlength="100"
+  placeholder="Enter landlord or company name"
+
+Notes:
+  <textarea> element
+  rows="3"
+  maxlength="500"
+  placeholder="Add any additional notes or comments..."
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         DATA FORMAT EXAMPLES                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Input Format:
+  Tenant Name:       "John Smith"
+  Property Address:  "123 Main Street, Apt 4B, New York, NY 10001"
+  Unit Number:       "Apt 4B" or "Unit 101"
+  Rent Amount:       1500.00 (entered as number)
+  Payment Date:      2025-10-17 (date picker format)
+  Payment Method:    "Bank Transfer" (selected from dropdown)
+  Landlord Name:     "ABC Property Management Inc."
+  Notes:             "Payment for October 2025 rent"
+
+Receipt Display Format:
+  Date:              "October 17, 2025" (long date format)
+  Tenant Name:       "John Smith"
+  Property Address:  "123 Main Street, Apt 4B, New York, NY 10001"
+  Unit Number:       "Apt 4B" or "N/A" (if empty)
+  Amount Paid:       "$1,500.00" (currency format with commas)
+  Payment Method:    "Bank Transfer"
+  Received By:       "ABC Property Management Inc."
+  Notes:             "Payment for October 2025 rent" (only if provided)
+  Receipt Number:    "#001234" (6-digit random number)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         REQUIRED vs OPTIONAL                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+REQUIRED FIELDS (Must be filled):
+  ✓ Tenant Name
+  ✓ Property Address
+  ✓ Rent Amount
+  ✓ Payment Date
+  ✓ Payment Method
+  ✓ Landlord/Property Manager
+
+OPTIONAL FIELDS (Can be left empty):
+  ○ Unit Number
+  ○ Additional Notes
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         VALIDATION MESSAGES                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Tenant Name:
+  - "Please fill out this field." (if empty)
+  - "Please enter a valid name (letters and spaces only)" (if invalid pattern)
+
+Property Address:
+  - "Please fill out this field." (if empty)
+
+Rent Amount:
+  - "Please fill out this field." (if empty)
+  - "Value must be greater than or equal to 0." (if negative)
+  - "Value must be less than or equal to 999999.99." (if too large)
+
+Payment Date:
+  - "Please fill out this field." (if empty)
+
+Payment Method:
+  - "Please select an item in the list." (if not selected)
+
+Landlord Name:
+  - "Please fill out this field." (if empty)
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         CSS CLASSES USED                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Layout:
+  .container         - Main grid container
+  .form-panel        - Left panel with form
+  .preview-panel     - Right panel with receipt preview
+
+Form:
+  .form-group        - Individual form field container
+  .form-actions      - Button container
+
+Buttons:
+  .btn               - Base button style
+  .btn-primary       - Primary button (Generate Receipt)
+  .btn-secondary     - Secondary button (Print)
+
+Receipt:
+  .receipt-card      - Main receipt container
+  .receipt-header    - Receipt header section
+  .receipt-body      - Receipt content section
+  .receipt-footer    - Receipt footer section
+  .receipt-row       - Individual data row
+  .receipt-divider   - Horizontal divider line
+  .amount-row        - Highlighted amount row
+  .notes-section     - Notes container
+  .hidden            - Utility class to hide elements
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         GOOGLE FONTS USED                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+1. Special Elite    - Typewriter-style font for headings
+2. Courier Prime    - Monospace font for body text
+
+Font Families:
+  --font-typewriter: 'Special Elite', 'Courier Prime', 'Courier New', monospace
+  --font-body: 'Courier Prime', 'Courier New', monospace
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         MATERIAL ICONS USED                                  │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+Icons in Form:
+  receipt_long    - Main heading icon
+  person          - Tenant Name
+  home            - Property Address
+  apartment       - Unit Number
+  attach_money    - Rent Amount
+  event           - Payment Date
+  payment         - Payment Method
+  business        - Landlord Name
+  notes           - Additional Notes
+
+Icons in Buttons:
+  receipt         - Generate Receipt button
+  print           - Print button
+
+
+================================================================================
+                              END OF REFERENCE
+================================================================================
